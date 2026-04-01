@@ -56,7 +56,7 @@ body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;ove
 body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9998}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(5,12,16,.98),transparent);backdrop-filter:blur(4px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:1001;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(5,12,16,.98),transparent);backdrop-filter:blur(4px)}
 .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white); text-decoration: none; cursor: pointer;}
 .nav-logo span{color:var(--teal)}
 .nav-links{display:flex;gap:40px;list-style:none}
@@ -241,7 +241,7 @@ textarea{resize:vertical;min-height:100px}
 .user-info h4{font-size:13px;font-weight:600;margin-bottom:2px}
 .user-info p{font-size:11px;color:var(--muted)}
 .main-content{margin-left:248px;flex:1;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;background:rgba(7,19,24,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;z-index:40}
+.topbar{position:sticky;top:0;background:rgba(7,19,24,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;z-index:1001}
 .topbar h2{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px}
 .topbar-right{display:flex;align-items:center;gap:16px}
 .notif-btn{width:36px;height:36px;border:1px solid var(--border);background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:15px;position:relative;transition:border-color .2s}
@@ -337,6 +337,27 @@ textarea{resize:vertical;min-height:100px}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
+/* Mobile Nav */
+.hamburger-btn{display:none;background:0 0;border:none;cursor:pointer;padding:0;z-index:1002;width:24px;height:18px;flex-direction:column;justify-content:space-between}.hamburger-btn span{display:block;width:100%;height:2px;background-color:var(--white);border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+.hamburger-btn.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}.hamburger-btn.active span:nth-child(2){opacity:0}.hamburger-btn.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobile-nav-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,12,16,.95);backdrop-filter:blur(10px);z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.mobile-nav-overlay.active{opacity:1;pointer-events:auto}
+.mobile-nav-menu{text-align:center}
+.mobile-nav-menu a,.mobile-nav-menu button{display:block;color:var(--white);text-decoration:none;font-size:24px;font-weight:500;margin:20px 0;letter-spacing:1px}
+/* Adjust Client Login button size and positioning in mobile menu */
+.mobile-nav-menu .btn-outline{
+  font-size: 16px; /* Smaller than 24px, but still readable */
+  padding: 12px 24px; /* Adjust padding for better look */
+  margin: 32px auto 0; /* Keep original margin-top, center horizontally */
+  width:100%;
+  max-width:200px;
+}
+.mobile-admin-link{font-size:14px!important;color:var(--muted)!important;font-family:'Space Mono',monospace;margin-top:16px!important}
+.mobile-nav-menu .divider{margin:24px auto;width:80px;border-color:var(--border2)}
+
+.dash-hamburger-btn{display:none;}
+.admin-logout-mobile{display:none}
+
 /* --- RESPONSIVE STYLES --- */
 @media (max-width: 992px) {
   .services-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -352,8 +373,10 @@ textarea{resize:vertical;min-height:100px}
 
 @media (max-width: 768px) {
   nav { padding: 16px 20px; }
-  .nav-links { display: none; } /* Sembunyikan link untuk mobile, butuh hamburger menu */
-  .nav-right .btn-outline { display: none; }
+  .nav-links { display: none; }
+  .nav-right { display: none; }
+  .hamburger-btn { display: flex; }
+  .dash-hamburger-btn { display: flex; } /* This will override display:none from above */
   .admin-logout-mobile { display: block; }
 
   section { padding: 80px 20px; }
@@ -411,7 +434,12 @@ textarea{resize:vertical;min-height:100px}
     <li><a href="#pricing-section">Pricing</a></li>
   </ul>
   <div class="nav-right"><button class="btn-outline" onclick="showPage('login')">Client Login</button><button class="btn-teal" onclick="animateAndScroll('contact-section')">Book Project</button></div>
+  <button class="hamburger-btn" id="hamburger-btn"><span></span><span></span><span></span></button>
 </nav>
+
+<div class="mobile-nav-overlay" id="mobile-nav-overlay">
+  <div class="mobile-nav-menu"><a href="#hero" class="mobile-nav-link">Home</a><a href="#services-section" class="mobile-nav-link">Layanan</a><a href="#portfolio-section" class="mobile-nav-link">Portfolio</a><a href="#pricing-section" class="mobile-nav-link">Pricing</a><a href="#contact-section" class="mobile-nav-link">Book Project</a><hr class="divider"><button class="btn-outline" onclick="showPageWithMenuClose('login')">Client Login</button><a href="#" onclick="showPageWithMenuClose('admin')" class="mobile-admin-link">Admin Panel</a></div>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -541,6 +569,11 @@ textarea{resize:vertical;min-height:100px}
 
 <!-- DASHBOARD -->
 <div id="page-dashboard" class="page">
+  <div class="mobile-nav-overlay" id="dash-mobile-nav-overlay">
+    <div class="mobile-nav-menu">
+      <a href="#" onclick="closeDashMenuAndShowDash('home')">Dashboard</a><a href="#" onclick="closeDashMenuAndShowDash('projects')">My Projects</a><a href="#" onclick="closeDashMenuAndShowDash('upload')">Upload Brief</a><a href="#" onclick="closeDashMenuAndShowDash('detail')">Progress Detail</a><hr class="divider"/><a href="#" style="font-size:18px;color:var(--muted);">Pesan</a><a href="#" style="font-size:18px;color:var(--muted);">Invoice</a><a href="#" style="font-size:18px;color:var(--muted);">Portfolio</a><hr class="divider"/><button class="btn-outline" onclick="closeDashMenuAndShowPage('landing')">Logout</button>
+    </div>
+  </div>
   <div class="dash-layout">
     <aside class="sidebar">
       <div class="sidebar-logo">ARM<span>'S</span></div>
@@ -563,7 +596,12 @@ textarea{resize:vertical;min-height:100px}
       </div>
     </aside>
     <div class="main-content">
-      <div class="topbar"><h2 id="dash-title">DASHBOARD</h2><div class="topbar-right"><button class="notif-btn">🔔</button><div class="avatar avatar-lg">BS</div></div></div>
+      <div class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="hamburger-btn dash-hamburger-btn" id="dash-hamburger-btn"><span></span><span></span><span></span></button>
+          <h2 id="dash-title">DASHBOARD</h2>
+        </div>
+        <div class="topbar-right"><button class="notif-btn">🔔</button><div class="avatar avatar-lg">BS</div></div></div>
       <div class="content-area">
 
         <div class="dash-view active" id="dash-home">
@@ -736,6 +774,34 @@ function animateAndScroll(targetId) {
     }, 800);
 }
 
+function showPageWithMenuClose(id) {
+    const mobileNav = document.getElementById('mobile-nav-overlay');
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    if (mobileNav.classList.contains('active')) {
+        mobileNav.classList.remove('active');
+        hamburgerBtn.classList.remove('active');
+    }
+    // Gunakan delay kecil agar menu sempat tertutup sebelum halaman berpindah
+    setTimeout(() => { showPage(id); }, 300);
+}
+
+function closeDashMenu() {
+    const dashHamburgerBtn = document.getElementById('dash-hamburger-btn');
+    const dashMobileNavOverlay = document.getElementById('dash-mobile-nav-overlay');
+    if (dashMobileNavOverlay && dashMobileNavOverlay.classList.contains('active')) {
+        dashMobileNavOverlay.classList.remove('active');
+        dashHamburgerBtn.classList.remove('active');
+    }
+}
+function closeDashMenuAndShowDash(view) {
+    closeDashMenu();
+    setTimeout(() => { showDash(view); }, 300);
+}
+function closeDashMenuAndShowPage(page) {
+    closeDashMenu();
+    setTimeout(() => { showPage(page); }, 300);
+}
+
 function showPage(id) {
     transitionOverlay.classList.add('active');
     setTimeout(() => {
@@ -761,6 +827,41 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 window.addEventListener('load',()=>{
   setTimeout(animateProgressBars,500);
+
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  hamburgerBtn.addEventListener('click', () => {
+    hamburgerBtn.classList.toggle('active');
+    mobileNavOverlay.classList.toggle('active');
+  });
+
+  function closeMobileMenu() {
+    hamburgerBtn.classList.remove('active');
+    mobileNavOverlay.classList.remove('active');
+  }
+
+  mobileNavLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      closeMobileMenu();
+      setTimeout(() => {
+        animateAndScroll(targetId);
+      }, 300);
+    });
+  });
+
+  const dashHamburgerBtn = document.getElementById('dash-hamburger-btn');
+  const dashMobileNavOverlay = document.getElementById('dash-mobile-nav-overlay');
+  if (dashHamburgerBtn) {
+    dashHamburgerBtn.addEventListener('click', () => {
+      dashHamburgerBtn.classList.toggle('active');
+      dashMobileNavOverlay.classList.toggle('active');
+    });
+  }
+
   const charCards=document.querySelectorAll('.char-card');
   charCards.forEach(card=>{
     card.addEventListener('click',()=>{
