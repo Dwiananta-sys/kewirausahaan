@@ -139,14 +139,118 @@ h2.sec-title span{color:var(--teal)}
 .char-label h4{font-size:13px;font-weight:700;margin-bottom:2px;letter-spacing:.3px}
 .char-label p{font-size:11px;color:var(--teal);opacity:.8;font-family:'Space Mono',monospace}
 
+/* --- NEW PORTFOLIO SECTION --- */
+.new-portfolio-section {
+  background: var(--bg);
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+.portfolio-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.filter-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.filter-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #021a18;
+  font-weight: 700;
+  box-shadow: 0 0 20px var(--teal-glow);
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  aspect-ratio: 4 / 3;
+}
+.portfolio-item.hidden { display: none; }
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease, opacity .4s;
+}
+
+/* Animation for portfolio items appearing on filter */
+@keyframes portfolio-item-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.portfolio-item.appearing {
+  animation: portfolio-item-appear 0.4s ease-out forwards;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.05);
+  opacity: .5;
+}
+.portfolio-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 16px 16px;
+  background: linear-gradient(to top, rgba(5, 12, 16, 0.95), transparent);
+  color: var(--white);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all .4s ease;
+}
+.portfolio-item:hover .portfolio-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+.portfolio-overlay h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.portfolio-overlay p { font-size: 12px; color: var(--teal); font-family: 'Space Mono', monospace; }
+
 /* CHARACTER SELECT SECTION */
 .char-select-section{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);position:relative;overflow:hidden;padding:100px 0}
 .char-select-inner{display:grid;grid-template-columns:1fr 400px 1fr;gap:0;min-height:600px;align-items:center;max-width:1200px;margin:0 auto;padding:0 48px;position:relative}
 .csi-left{padding-right:40px}
 .csi-left h2{font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:3px;line-height:.95;margin-bottom:24px}
 .csi-left p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
-.csi-center{position:relative;display:flex;justify-content:center;align-items:flex-end}
-.big-char{position:relative;z-index:2;width:100%;max-width:360px;height:100%;}
+/* Using a more robust centering method for the character container */
+.csi-center{
+  position:relative;
+  display: grid; /* Use grid to create a reliable containing block */
+}
+.big-char{position:relative;z-index:2;width:100%;max-width:360px;margin:auto;}
 .big-char-visual{width:100%;height:500px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .big-char-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 60%,rgba(14,240,208,.12) 0%,transparent 70%),linear-gradient(to bottom,transparent 20%,rgba(14,240,208,.05) 80%,var(--teal-dim) 100%);border-radius:12px;border:1px solid var(--border);z-index:1}
 .big-char-image{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:100%;object-fit:cover;pointer-events:none;z-index:2;filter:drop-shadow(0 0 25px var(--teal-glow)) drop-shadow(0 0 50px rgba(14,240,208,.2));animation:charGlow 4s ease-in-out infinite;}
@@ -335,6 +439,54 @@ textarea{resize:vertical;min-height:100px}
 .kc-avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#021a18}
 .kc-deadline{font-size:10px;color:var(--muted2);font-family:'Space Mono',monospace}
 
+/* Portfolio Modal */
+.portfolio-modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(5, 12, 16, 0.95);
+  backdrop-filter: blur(10px);
+  align-items: center;
+  justify-content: center;
+}
+.portfolio-modal.active { display: flex; }
+.modal-content {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  animation: fadeUp .4s ease;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  color: var(--muted);
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color .2s;
+}
+.modal-close:hover { color: var(--white); }
+#modal-img { width: 100%; max-height: 50vh; object-fit: contain; border-radius: 4px; margin-bottom: 20px; }
+#modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--teal); margin-bottom: 8px; }
+#modal-desc { font-size: 14px; line-height: 1.7; color: var(--muted); max-width: 600px; margin: 0 auto; }
+.kc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.kc-assignee{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.kc-avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#021a18}
+.kc-deadline{font-size:10px;color:var(--muted2);font-family:'Space Mono',monospace}
+
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -445,16 +597,17 @@ textarea{resize:vertical;min-height:100px}
   <ul class="nav-links">
     <li><a href="#hero" class="act">Home</a></li>
     <li><a href="#services-section">Layanan</a></li>
+    <li><a href="#talent-section">Our Talent</a></li>
     <li><a href="#portfolio-section">Portfolio</a></li>
     <li><a href="#pricing-section">Pricing</a></li>
   </ul>
-  <div class="nav-right"><button class="btn-outline" onclick="showPage('login')">Client Login</button><button class="btn-teal" onclick="animateAndScroll('contact-section')">Book Project</button></div>
+  <div class="nav-right"><button class="btn-outline" onclick="showPage('login')">Client Login</button><button class="btn-teal" onclick="showPage('login')">Book Project</button></div>
   <button class="hamburger-btn" id="hamburger-btn"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="mobile-nav-overlay" id="mobile-nav-overlay">
   <button class="mobile-nav-close-btn" id="mobile-nav-close-btn">✕</button>
-  <div class="mobile-nav-menu"><a href="#hero" class="mobile-nav-link">Home</a><a href="#services-section" class="mobile-nav-link">Layanan</a><a href="#portfolio-section" class="mobile-nav-link">Portfolio</a><a href="#pricing-section" class="mobile-nav-link">Pricing</a><a href="#contact-section" class="mobile-nav-link">Book Project</a><hr class="divider"><button class="btn-outline" onclick="showPageWithMenuClose('login')">Client Login</button><a href="#" onclick="showPageWithMenuClose('admin')" class="mobile-admin-link">Admin Panel</a></div>
+  <div class="mobile-nav-menu"><a href="#hero" class="mobile-nav-link">Home</a><a href="#services-section" class="mobile-nav-link">Layanan</a><a href="#talent-section" class="mobile-nav-link">Our Talent</a><a href="#portfolio-section" class="mobile-nav-link">Portfolio</a><a href="#pricing-section" class="mobile-nav-link">Pricing</a><a href="#" onclick="showPageWithMenuClose('login')">Book Project</a><hr class="divider"><button class="btn-outline" onclick="showPageWithMenuClose('login')">Client Login</button><a href="#" onclick="showPageWithMenuClose('admin')" class="mobile-admin-link">Admin Panel</a></div>
 </div>
 
 <!-- HERO -->
@@ -463,7 +616,7 @@ textarea{resize:vertical;min-height:100px}
   <div class="hero-tag">// Now Live — Creative Agency Bali</div>
   <h1 class="hero-title">ARM<span>'S</span><br>CREATIVE</h1>
   <p class="hero-sub">Satu platform untuk semua kebutuhan visual Anda — fotografi, videografi, desain grafis, dan motion graphics dengan tim profesional kami.</p>
-  <div class="hero-ctas"><button class="btn-teal btn-lg" onclick="animateAndScroll('contact-section')">Book Project</button><button class="btn-outline btn-lg" onclick="animateAndScroll('portfolio-section')">Lihat Portfolio</button></div>
+  <div class="hero-ctas"><button class="btn-teal btn-lg" onclick="showPage('login')">Book Project</button><button class="btn-outline btn-lg" onclick="animateAndScroll('portfolio-section')">Lihat Portfolio</button></div>
   <div class="hero-stage"><div class="stage-platform"></div></div>
 </section>
 
@@ -483,14 +636,12 @@ textarea{resize:vertical;min-height:100px}
 </section>
 
 <!-- PORTFOLIO CHAR STYLE -->
-<section class="portfolio-section" id="portfolio-section">
-  <div style="text-align:center;" class="reveal"><div class="sec-label" style="justify-content:center;">Portfolio</div><h2 class="sec-title" style="text-align:center;">KARYA <span>TERPILIH</span></h2></div>
+<section class="portfolio-section" id="talent-section">
+  <div style="text-align:center;" class="reveal"><div class="sec-label" style="justify-content:center;">Our Talent</div><h2 class="sec-title" style="text-align:center;">OUR <span>TALENT</span></h2></div>
   <div class="char-grid reveal"> 
     <div class="char-card"><div class="char-bg cb1"></div><div class="char-image-wrapper"><img src="https://imgur.com/SJyEmku.png" alt="Marel Dwi" class="char-image"><img src="https://imgur.com/czT70mY.png" alt="Marel Dwi Alt" class="char-image"></div><div class="char-label"><h4>Marel Dwi</h4><p>fotografer utama</p></div></div>
     <div class="char-card"><div class="char-bg cb2"></div><div class="char-image-wrapper"><img src="https://imgur.com/ghNTj7J.png" alt="Arya Putra" class="char-image"><img src="https://imgur.com/sCA1TgV.png" alt="Arya Putra Alt" class="char-image"></div><div class="char-label"><h4>Arya Putra</h4><p>video editor</p></div></div>
     <div class="char-card active"><div class="char-bg cb3"></div><div class="char-image-wrapper"><img src="https://imgur.com/epCfMvr.png" alt="Rama Wijaya" class="char-image"><img src="https://imgur.com/MIKh3se.png" alt="Rama Wijaya Alt" class="char-image"></div><div class="char-label"><h4>Rama Wijaya</h4><p>lead creative designer</p></div></div>
-    <div class="char-card"><div class="char-bg cb4"></div><div class="char-image-wrapper"><img src="https://imgur.com/pKZ3S0L.png" alt="Bayu Satria" class="char-image"><img src="https://imgur.com/jAV5TYG.png" alt="Bayu Satria Alt" class="char-image"></div><div class="char-label"><h4>Bayu Satria</h4><p>motion graphics</p></div></div>
-    <div class="char-card"><div class="char-bg cb5"></div><div class="char-image-wrapper"><img src="https://imgur.com/Jx67npL.png" alt="Komang Adi" class="char-image"><img src="https://imgur.com/2W1HPuq.png" alt="Komang Adi Alt" class="char-image"></div><div class="char-label"><h4>Komang Adi</h4><p>3D artist</p></div></div>
   </div>
 </section>
 
@@ -524,6 +675,25 @@ textarea{resize:vertical;min-height:100px}
       <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:8px;opacity:.6;">Instagram.com//armscreative</div>
     </div>
   </div>
+</section>
+
+<!-- NEW PORTFOLIO SECTION -->
+<section class="new-portfolio-section" id="portfolio-section">
+  <div style="text-align:center;" class="reveal">
+    <div class="sec-label" style="justify-content:center;">Karya Kami</div>
+    <h2 class="sec-title" style="text-align:center;">PROJECT <span>PORTFOLIO</span></h2>
+    <p class="sec-desc" style="margin:12px auto 0;text-align:center;">Jelajahi hasil karya terbaik dari tim ARM'S Creative.</p>
+  </div>
+
+  <div class="portfolio-filters reveal">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="video">Videografi</button>
+    <button class="filter-btn" data-filter="foto">Fotografi</button>
+    <button class="filter-btn" data-filter="desain">Desain</button>
+    <button class="filter-btn" data-filter="3d">3D</button>
+  </div>
+
+  <div class="portfolio-grid reveal"></div>
 </section>
 
 <!-- WHY -->
@@ -564,6 +734,16 @@ textarea{resize:vertical;min-height:100px}
   <div class="footer-bottom" style="margin-top: 40px;"><span>© 2025 ARM'S Creative Agency. All rights reserved.</span><span style="cursor:pointer;color:var(--teal);font-size:11px;font-family:'Space Mono',monospace;" onclick="showPage('admin')">[ ADMIN ]</span></div>
 </footer>
 </div><!-- end landing -->
+
+<!-- Portfolio Modal -->
+<div class="portfolio-modal" id="portfolio-modal">
+  <div class="modal-content">
+    <span class="modal-close" id="modal-close">&times;</span>
+    <img id="modal-img" src="" alt="Portfolio Image">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+  </div>
+</div>
 
 <!-- LOGIN -->
 <div id="page-login" class="page">
@@ -896,6 +1076,190 @@ window.addEventListener('load',()=>{
       card.classList.add('active');
     });
   });
+
+  // --- NEW PORTFOLIO LOGIC ---
+  const modal = document.getElementById('portfolio-modal');
+  const portfolioGrid = document.querySelector('.portfolio-grid');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  
+  // Single source of truth for portfolio data
+  const portfolioData = [
+    {
+      category: 'video',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Wedding Cinematic Film',
+      categoryName: 'Videografi',
+      description: 'Merekam momen sakral dengan sentuhan sinematik yang elegan. Tim kami memastikan setiap detail berharga terabadikan dengan indah.'
+    },
+    {
+      category: 'video',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Event Coverage',
+      categoryName: 'Videografi',
+      description: 'Dokumentasi video lengkap untuk acara seminar, konser, atau gathering perusahaan dengan standar broadcast.'
+    },
+    {
+      category: 'video',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Company Profile Video',
+      categoryName: 'Videografi',
+      description: 'Video profil perusahaan yang modern dan profesional untuk meningkatkan citra brand Anda di mata klien dan investor.'
+    },
+    {
+      category: 'foto',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Product Photography',
+      categoryName: 'Fotografi',
+      description: 'Menampilkan produk Anda dengan visual terbaik untuk meningkatkan penjualan. Cocok untuk e-commerce, katalog, dan media sosial.'
+    },
+    {
+      category: 'foto',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Food Photography',
+      categoryName: 'Fotografi',
+      description: 'Membuat foto makanan yang menggugah selera untuk menu, promosi, dan media sosial.'
+    },
+    {
+      category: 'foto',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Fashion Photoshoot',
+      categoryName: 'Fotografi',
+      description: 'Sesi foto fashion untuk katalog, lookbook, atau kampanye media sosial dengan konsep yang kuat dan artistik.'
+    },
+    {
+      category: 'desain',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'UMKM Branding',
+      categoryName: 'Desain Grafis',
+      description: 'Membangun identitas visual yang kuat untuk UMKM. Dari logo, kemasan, hingga panduan brand yang kohesif.'
+    },
+    {
+      category: 'desain',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Social Media Content',
+      categoryName: 'Desain Grafis',
+      description: 'Paket konten visual untuk media sosial yang menarik, terjadwal, dan konsisten dengan brand Anda.'
+    },
+    {
+      category: 'desain',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Packaging Design',
+      categoryName: 'Desain Grafis',
+      description: 'Desain kemasan produk yang fungsional, menarik di rak, dan memberikan pengalaman unboxing yang berkesan.'
+    },
+    {
+      category: '3d',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: '3D Product Render',
+      categoryName: '3D Visualization',
+      description: 'Visualisasi produk 3D fotorealistik untuk materi marketing dan presentasi sebelum produk fisik dibuat.'
+    },
+    {
+      category: '3d',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: 'Architectural Visualization',
+      categoryName: '3D Visualization',
+      description: 'Render arsitektur fotorealistik untuk presentasi properti, baik untuk proyek interior maupun eksterior.'
+    },
+    {
+      category: '3d',
+      thumbnail: 'https://imgur.com/FrK5VB3.png',
+      fullImage: 'https://imgur.com/FrK5VB3.png',
+      title: '3D Logo Animation',
+      categoryName: '3D Visualization',
+      description: 'Animasi logo 3D yang dinamis dan modern untuk intro video, presentasi, atau kebutuhan branding digital lainnya.'
+    }
+  ];
+
+  // Function to generate portfolio grid from data
+  function generatePortfolioGrid() {
+    if (!portfolioGrid) return;
+    portfolioGrid.innerHTML = ''; // Clear existing items
+    portfolioData.forEach((data, index) => {
+      const itemHTML = `
+        <div class="portfolio-item" data-category="${data.category}" data-index="${index}">
+          <img src="${data.thumbnail}" alt="${data.title}">
+          <div class="portfolio-overlay">
+            <h4>${data.title}</h4>
+            <p>${data.categoryName}</p>
+          </div>
+        </div>
+      `;
+      portfolioGrid.innerHTML += itemHTML;
+    });
+    setupPortfolioListeners();
+  }
+
+  // Function to set up listeners for portfolio items and filters
+  function setupPortfolioListeners() {
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalClose = document.getElementById('modal-close');
+
+    // Filter logic
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        portfolioItems.forEach(item => {
+          const shouldShow = filter === 'all' || item.dataset.category === filter;
+
+          // This listener cleans up the animation class after it finishes
+          item.addEventListener('animationend', () => {
+            item.classList.remove('appearing');
+          }, { once: true });
+
+          if (shouldShow) {
+            item.classList.remove('hidden'); // Make it part of the layout
+            item.classList.add('appearing'); // Start the animation
+          } else {
+            item.classList.add('hidden'); // Hide it
+            item.classList.remove('appearing'); // Just in case
+          }
+        });
+      });
+    });
+
+    // Modal open logic
+    portfolioItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const index = item.dataset.index;
+        const data = portfolioData[index];
+        if(data) {
+          modalImg.src = data.fullImage;
+          modalTitle.textContent = data.title;
+          modalDesc.textContent = data.description;
+          modal.classList.add('active');
+        }
+      });
+    });
+
+    // Modal close logic
+    const closeModal = () => modal.classList.remove('active');
+    if(modalClose) modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  }
+
+  generatePortfolioGrid(); // Generate the grid on page load
 
   const navLinks = document.querySelectorAll('.nav-links a');
   navLinks.forEach(link => {
