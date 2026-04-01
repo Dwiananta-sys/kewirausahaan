@@ -527,7 +527,6 @@ textarea{resize:vertical;min-height:100px}
 .mobile-nav-menu .divider{margin:24px auto;width:80px;border-color:var(--border2)}
 
 .dash-hamburger-btn{display:none;}
-.admin-logout-mobile{display:none}
 
 /* --- RESPONSIVE STYLES --- */
 @media (max-width: 992px) {
@@ -552,7 +551,6 @@ textarea{resize:vertical;min-height:100px}
   .nav-right { display: none; }
   .hamburger-btn { display: flex; }
   .dash-hamburger-btn { display: flex; } /* This will override display:none from above */
-  .admin-logout-mobile { display: block; }
 
   section { padding: 80px 20px; }
   h2.sec-title { font-size: clamp(36px, 10vw, 52px); }
@@ -584,12 +582,10 @@ textarea{resize:vertical;min-height:100px}
   .two-col { grid-template-columns: 1fr; }
   .quick-actions { flex-direction: column; }
   #admin-team > div, #admin-portfolio > div { grid-template-columns: 1fr; }
-  .kanban { padding-left: 20px; padding-right: 20px; }
 }
 
 @media (max-width: 480px) {
   .stat-grid { grid-template-columns: 1fr; }
-  .admin-logout-mobile { display: block; }
 }
 </style>
 </head>
@@ -636,7 +632,7 @@ textarea{resize:vertical;min-height:100px}
   <div class="services-header reveal"><div><div class="sec-label">Layanan Kami</div><h2 class="sec-title">SEMUA DI<br><span>SATU TEMPAT</span></h2></div><p class="sec-desc">Dari konsep hingga hasil akhir — tim kreatif ARM'S siap mewujudkan visi visual Anda.</p></div>
   <div class="services-grid reveal">
     <div class="svc-card"><div class="svc-num">01</div><div class="svc-icon">📸</div><h3>Foto &amp; Video Shoot</h3><p>Event, promosi produk, dokumentasi seremonial. Coverage lengkap dari pra-produksi hingga hari H.</p></div>
-    <div class="svc-card"><div class="svc-num">02</div><div class="svc-icon">🎬</div><h3>Video Editing</h3><p>Cinematic film, reels Instagram, TikTok content. Color grading premium dan storytelling memukau.</p></div>
+    <div class="svc-card"><div class="svc-num">02</div><div class="svc-icon">🎬</div><h3>Video & Foto Editing</h3><p>Cinematic film, reels Instagram, TikTok content. Color grading premium dan storytelling memukau.</p></div>
     <div class="svc-card"><div class="svc-num">03</div><div class="svc-icon">🎨</div><h3>Desain &amp; Branding</h3><p>Logo, brand identity, konten media sosial, dan materi marketing yang konsisten dan profesional.</p></div>
     <div class="svc-card"><div class="svc-num">04</div><div class="svc-icon">✨</div><h3>Motion Graphics</h3><p>Animasi logo, intro video, dan visual effects menggunakan Adobe After Effects.</p></div>
     <div class="svc-card"><div class="svc-num">05</div><div class="svc-icon">🧊</div><h3>3D Visualization</h3><p>Pemodelan 3D produk dan arsitektur menggunakan Blender untuk presentasi kelas dunia.</p></div>
@@ -647,9 +643,9 @@ textarea{resize:vertical;min-height:100px}
 <section class="portfolio-section" id="talent-section">
   <div style="text-align:center;" class="reveal"><div class="sec-label" style="justify-content:center;">Our Talent</div><h2 class="sec-title" style="text-align:center;">OUR <span>TALENT</span></h2></div>
   <div class="char-grid reveal"> 
-    <div class="char-card"><div class="char-bg cb1"></div><div class="char-image-wrapper"><img src="https://imgur.com/SJyEmku.png" alt="Marel Dwi" class="char-image"><img src="https://imgur.com/czT70mY.png" alt="Marel Dwi Alt" class="char-image"></div><div class="char-label"><h4>Marel Dwi</h4><p>fotografer utama</p></div></div>
-    <div class="char-card"><div class="char-bg cb2"></div><div class="char-image-wrapper"><img src="https://imgur.com/ghNTj7J.png" alt="Arya Putra" class="char-image"><img src="https://imgur.com/sCA1TgV.png" alt="Arya Putra Alt" class="char-image"></div><div class="char-label"><h4>Arya Putra</h4><p>video editor</p></div></div>
-    <div class="char-card active"><div class="char-bg cb3"></div><div class="char-image-wrapper"><img src="https://imgur.com/epCfMvr.png" alt="Rama Wijaya" class="char-image"><img src="https://imgur.com/MIKh3se.png" alt="Rama Wijaya Alt" class="char-image"></div><div class="char-label"><h4>Rama Wijaya</h4><p>lead creative designer</p></div></div>
+    <div class="char-card"><div class="char-bg cb1"></div><div class="char-image-wrapper"><img src="https://imgur.com/SJyEmku.png" alt="Marel Dwi" class="char-image"><img src="https://imgur.com/czT70mY.png" alt="Marel Dwi Alt" class="char-image"></div><div class="char-label"><h4>Marel Dwi</h4><p>Fotografer, Designer & Videografer Utama</p></div></div>
+    <div class="char-card"><div class="char-bg cb2"></div><div class="char-image-wrapper"><img src="https://imgur.com/ghNTj7J.png" alt="Arya Putra" class="char-image"><img src="https://imgur.com/sCA1TgV.png" alt="Arya Putra Alt" class="char-image"></div><div class="char-label"><h4>Arya Putra</h4><p>Video Editor</p></div></div>
+    <div class="char-card active"><div class="char-bg cb3"></div><div class="char-image-wrapper"><img src="https://imgur.com/epCfMvr.png" alt="Rama Wijaya" class="char-image"><img src="https://imgur.com/MIKh3se.png" alt="Rama Wijaya Alt" class="char-image"></div><div class="char-label"><h4>Rama Wijaya</h4><p>Lead Creative</p></div></div>
   </div>
 </section>
 
@@ -668,11 +664,11 @@ textarea{resize:vertical;min-height:100px}
     <div class="csi-center reveal">
       <div class="big-char">  
         <div class="big-char-visual">
-          <img src="https://imgur.com/BdrwXCz.png" alt="Rama Wijaya" class="big-char-image">
+          <img src="https://imgur.com/MIKh3se.png" alt="Rama Wijaya" class="big-char-image">
           <img src="https://imgur.com/NToB28r.png" alt="Rama Wijaya Alt" class="big-char-image">
         </div>
         <div class="big-platform"></div>
-        <div class="big-char-name">LYARA VEYLITH</div>
+        <div class="big-char-name">Rama Wijaya</div>
         <div style="text-align:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px;">as creative lead</div>
       </div>
     </div>
@@ -774,8 +770,9 @@ textarea{resize:vertical;min-height:100px}
 <!-- DASHBOARD -->
 <div id="page-dashboard" class="page">
   <div class="mobile-nav-overlay" id="dash-mobile-nav-overlay">
+    <button class="mobile-nav-close-btn" id="dash-mobile-nav-close-btn">✕</button>
     <div class="mobile-nav-menu">
-      <a href="#" onclick="closeDashMenuAndShowDash('home')">Dashboard</a><a href="#" onclick="closeDashMenuAndShowDash('projects')">My Projects</a><a href="#" onclick="closeDashMenuAndShowDash('upload')">Upload Brief</a><a href="#" onclick="closeDashMenuAndShowDash('detail')">Progress Detail</a><hr class="divider"/><a href="#" style="font-size:18px;color:var(--muted);">Pesan</a><a href="#" style="font-size:18px;color:var(--muted);">Invoice</a><a href="#" style="font-size:18px;color:var(--muted);">Portfolio</a><hr class="divider"/><button class="btn-outline" onclick="closeDashMenuAndShowPage('landing')">Logout</button>
+      <a href="#" onclick="closeDashMenuAndShowDash('home')">Dashboard</a><a href="#" onclick="closeDashMenuAndShowDash('projects')">My Projects</a><a href="#" onclick="closeDashMenuAndShowDash('upload')">Upload Brief</a><a href="#" onclick="closeDashMenuAndShowDash('detail')">Progress Detail</a><hr class="divider"/><button class="btn-outline" onclick="closeDashMenuAndShowPage('landing')">Logout</button>
     </div>
   </div>
   <div class="dash-layout">
@@ -893,6 +890,16 @@ textarea{resize:vertical;min-height:100px}
 
 <!-- ADMIN -->
 <div id="page-admin" class="page">
+  <div class="mobile-nav-overlay" id="admin-mobile-nav-overlay">
+    <button class="mobile-nav-close-btn" id="admin-mobile-nav-close-btn">✕</button>
+    <div class="mobile-nav-menu">
+      <a href="#" onclick="closeAdminMenuAndShowAdmin('kanban')">Orders</a>
+      <a href="#" onclick="closeAdminMenuAndShowAdmin('team')">Team Tasks</a>
+      <a href="#" onclick="closeAdminMenuAndShowAdmin('portfolio')">Portfolio Mgr</a>
+      <hr class="divider"/>
+      <button class="btn-outline" onclick="closeAdminMenuAndShowPage('landing')">Logout</button>
+    </div>
+  </div>
   <div class="dash-layout">
     <aside class="sidebar">
       <div class="sidebar-logo">VF <span style="font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px;">ADMIN</span></div>
@@ -908,7 +915,10 @@ textarea{resize:vertical;min-height:100px}
       </div>
     </aside>
     <div class="main-content">
-      <div class="topbar"><h2 id="admin-title">ORDERS — KANBAN</h2><div class="topbar-right"><button class="notif-btn">🔔</button><div class="avatar avatar-lg" style="background:linear-gradient(135deg,var(--cyan),#0085a0);">AD</div><button class="btn-outline admin-logout-mobile" onclick="showPage('landing')">Logout</button></div></div>
+      <div class="topbar">
+        <div style="display: flex; align-items: center; gap: 16px;"><button class="hamburger-btn dash-hamburger-btn" id="admin-hamburger-btn"><span></span><span></span><span></span></button><h2 id="admin-title">ORDERS — KANBAN</h2></div>
+        <div class="topbar-right"><button class="notif-btn">🔔</button><div class="avatar avatar-lg" style="background:linear-gradient(135deg,var(--cyan),#0085a0);">AD</div></div>
+      </div>
       <div class="content-area">
 
         <div class="dash-view active" id="admin-kanban">
@@ -1008,6 +1018,20 @@ function closeDashMenuAndShowPage(page) {
     closeDashMenu();
     setTimeout(() => { showPage(page); }, 300);
 }
+function closeAdminMenu() {
+    const adminMobileNavOverlay = document.getElementById('admin-mobile-nav-overlay');
+    if (adminMobileNavOverlay && adminMobileNavOverlay.classList.contains('active')) {
+        adminMobileNavOverlay.classList.remove('active');
+    }
+}
+function closeAdminMenuAndShowAdmin(view) {
+    closeAdminMenu();
+    setTimeout(() => { showAdmin(view); }, 300);
+}
+function closeAdminMenuAndShowPage(page) {
+    closeAdminMenu();
+    setTimeout(() => { showPage(page); }, 300);
+}
 
 function showPage(id) {
     transitionOverlay.classList.add('active');
@@ -1077,6 +1101,22 @@ window.addEventListener('load',()=>{
     });
   }
 
+  // Admin Mobile Nav
+  const adminHamburgerBtn = document.getElementById('admin-hamburger-btn');
+  const adminMobileNavOverlay = document.getElementById('admin-mobile-nav-overlay');
+  const adminMobileNavCloseBtn = document.getElementById('admin-mobile-nav-close-btn');
+
+  if (adminHamburgerBtn) {
+    adminHamburgerBtn.addEventListener('click', () => {
+      adminMobileNavOverlay.classList.toggle('active');
+    });
+  }
+  if (adminMobileNavCloseBtn) {
+    adminMobileNavCloseBtn.addEventListener('click', () => {
+      closeAdminMenu();
+    });
+  }
+
   const charCards=document.querySelectorAll('.char-card');
   charCards.forEach(card=>{
     card.addEventListener('click',()=>{
@@ -1094,96 +1134,96 @@ window.addEventListener('load',()=>{
   const portfolioData = [
     {
       category: 'video',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/r6dJWxq.png',
+      fullImage: 'https://imgur.com/r6dJWxq.png',
       title: 'Wedding Cinematic Film',
       categoryName: 'Videografi',
       description: 'Merekam momen sakral dengan sentuhan sinematik yang elegan. Tim kami memastikan setiap detail berharga terabadikan dengan indah.'
     },
     {
       category: 'video',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/vF8vrxy.png',
+      fullImage: 'https://imgur.com/vF8vrxy.png',
       title: 'Event Coverage',
       categoryName: 'Videografi',
       description: 'Dokumentasi video lengkap untuk acara seminar, konser, atau gathering perusahaan dengan standar broadcast.'
     },
     {
       category: 'video',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/bT7vl9C.png',
+      fullImage: 'https://imgur.com/bT7vl9C.png',
       title: 'Company Profile Video',
       categoryName: 'Videografi',
       description: 'Video profil perusahaan yang modern dan profesional untuk meningkatkan citra brand Anda di mata klien dan investor.'
     },
     {
       category: 'foto',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/mJyV6ue.png',
+      fullImage: 'https://imgur.com/mJyV6ue.png',
       title: 'Product Photography',
       categoryName: 'Fotografi',
       description: 'Menampilkan produk Anda dengan visual terbaik untuk meningkatkan penjualan. Cocok untuk e-commerce, katalog, dan media sosial.'
     },
     {
       category: 'foto',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/m1AIMCk.png',
+      fullImage: 'https://imgur.com/m1AIMCk.png',
       title: 'Food Photography',
       categoryName: 'Fotografi',
       description: 'Membuat foto makanan yang menggugah selera untuk menu, promosi, dan media sosial.'
     },
     {
       category: 'foto',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/0N49xsL.png',
+      fullImage: 'https://imgur.com/0N49xsL.png',
       title: 'Fashion Photoshoot',
       categoryName: 'Fotografi',
       description: 'Sesi foto fashion untuk katalog, lookbook, atau kampanye media sosial dengan konsep yang kuat dan artistik.'
     },
     {
       category: 'desain',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/18pVgPs.png',
+      fullImage: 'https://imgur.com/18pVgPs.png',
       title: 'UMKM Branding',
       categoryName: 'Desain Grafis',
       description: 'Membangun identitas visual yang kuat untuk UMKM. Dari logo, kemasan, hingga panduan brand yang kohesif.'
     },
     {
       category: 'desain',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/SmlVVEF.png',
+      fullImage: 'https://imgur.com/SmlVVEF.png',
       title: 'Social Media Content',
       categoryName: 'Desain Grafis',
       description: 'Paket konten visual untuk media sosial yang menarik, terjadwal, dan konsisten dengan brand Anda.'
     },
     {
       category: 'desain',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/2EDX6Lq.png',
+      fullImage: 'https://imgur.com/2EDX6Lq.png',
       title: 'Packaging Design',
       categoryName: 'Desain Grafis',
       description: 'Desain kemasan produk yang fungsional, menarik di rak, dan memberikan pengalaman unboxing yang berkesan.'
     },
     {
       category: '3d',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/zwkCrux.png',
+      fullImage: 'https://imgur.com/zwkCrux.png',
       title: '3D Product Render',
       categoryName: '3D Visualization',
       description: 'Visualisasi produk 3D fotorealistik untuk materi marketing dan presentasi sebelum produk fisik dibuat.'
     },
     {
       category: '3d',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/tyBixNF.png',
+      fullImage: 'https://imgur.com/tyBixNF.png',
       title: 'Architectural Visualization',
       categoryName: '3D Visualization',
       description: 'Render arsitektur fotorealistik untuk presentasi properti, baik untuk proyek interior maupun eksterior.'
     },
     {
       category: '3d',
-      thumbnail: 'https://imgur.com/FrK5VB3.png',
-      fullImage: 'https://imgur.com/FrK5VB3.png',
+      thumbnail: 'https://imgur.com/wG8Zxeh.png',
+      fullImage: 'https://imgur.com/wG8Zxeh.png',
       title: '3D Logo Animation',
       categoryName: '3D Visualization',
       description: 'Animasi logo 3D yang dinamis dan modern untuk intro video, presentasi, atau kebutuhan branding digital lainnya.'
