@@ -132,7 +132,17 @@ h2.sec-title span{color:var(--teal)}
 .char-image-wrapper{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:8px}
 .char-image{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:drop-shadow(0 4px 20px rgba(14,240,208,.25));transition:transform .4s ease, filter .4s ease}
 .char-image-wrapper .char-image:last-child{animation:glitch-fade-swap 7s steps(1,end) infinite}
-@keyframes glitch-fade-swap{0%,48%,100%{opacity:1;clip-path:none}48.5%{clip-path:inset(20% 0 75% 0)}49%{clip-path:inset(50% 0 40% 0)}49.5%{clip-path:inset(80% 0 10% 0)}50%,98%{opacity:0;clip-path:none}98.5%{opacity:0;clip-path:inset(20% 0 75% 0)}99%{opacity:0;clip-path:inset(50% 0 40% 0)}99.5%{opacity:0;clip-path:inset(80% 0 10% 0)}}
+@keyframes glitch-fade-swap {
+  0%, 48% { opacity: 0; clip-path: none; }
+  48.5% { opacity: 1; clip-path: inset(20% 0 75% 0); }
+  49% { opacity: 1; clip-path: inset(50% 0 40% 0); }
+  49.5% { opacity: 1; clip-path: inset(80% 0 10% 0); }
+  50%, 98% { opacity: 1; clip-path: none; }
+  98.5% { opacity: 1; clip-path: inset(20% 0 75% 0); }
+  99% { opacity: 1; clip-path: inset(50% 0 40% 0); }
+  99.5% { opacity: 1; clip-path: inset(80% 0 10% 0); }
+  100% { opacity: 0; clip-path: none; }
+}
 .char-card:hover .char-image{transform:scale(1.03) translateY(-4px)}
 .char-card.active .char-image{transform:scale(1.08) translateY(-8px);filter:drop-shadow(0 6px 30px var(--teal-mid))}
 .char-label{position:absolute;bottom:0;left:0;right:0;padding:14px 16px 16px;z-index:3;background:linear-gradient(to top,rgba(5,12,16,.95),transparent)}
@@ -643,9 +653,9 @@ textarea{resize:vertical;min-height:100px}
 <section class="portfolio-section" id="talent-section">
   <div style="text-align:center;" class="reveal"><div class="sec-label" style="justify-content:center;">Our Talent</div><h2 class="sec-title" style="text-align:center;">OUR <span>TALENT</span></h2></div>
   <div class="char-grid reveal"> 
-    <div class="char-card"><div class="char-bg cb1"></div><div class="char-image-wrapper"><img src="https://imgur.com/SJyEmku.png" alt="Marel Dwi" class="char-image"><img src="https://imgur.com/czT70mY.png" alt="Marel Dwi Alt" class="char-image"></div><div class="char-label"><h4>Marel Dwi</h4><p>Fotografer, Designer & Videografer Utama</p></div></div>
-    <div class="char-card"><div class="char-bg cb2"></div><div class="char-image-wrapper"><img src="https://imgur.com/ghNTj7J.png" alt="Arya Putra" class="char-image"><img src="https://imgur.com/sCA1TgV.png" alt="Arya Putra Alt" class="char-image"></div><div class="char-label"><h4>Arya Putra</h4><p>Video Editor</p></div></div>
-    <div class="char-card active"><div class="char-bg cb3"></div><div class="char-image-wrapper"><img src="https://imgur.com/epCfMvr.png" alt="Rama Wijaya" class="char-image"><img src="https://imgur.com/MIKh3se.png" alt="Rama Wijaya Alt" class="char-image"></div><div class="char-label"><h4>Rama Wijaya</h4><p>Lead Creative</p></div></div>
+    <div class="char-card"><div class="char-bg cb1"></div><div class="char-image-wrapper"><img src="https://imgur.com/SJyEmku.png" alt="Marel Dwi" class="char-image"><img src="https://imgur.com/JiNWbqQ.png" alt="Marel Dwi Alt" class="char-image"></div><div class="char-label"><h4>Marel Dwi</h4><p>Fotografer, Designer & Videografer Utama</p></div></div>
+    <div class="char-card"><div class="char-bg cb2"></div><div class="char-image-wrapper"><img src="https://imgur.com/ghNTj7J.png" alt="Arya Putra" class="char-image"><img src="https://imgur.com/JiNWbqQ.png" alt="Arya Putra Alt" class="char-image"></div><div class="char-label"><h4>Arya Putra</h4><p>Video Editor</p></div></div>
+    <div class="char-card active"><div class="char-bg cb3"></div><div class="char-image-wrapper"><img src="https://imgur.com/epCfMvr.png" alt="Rama Wijaya" class="char-image"><img src="https://imgur.com/JiNWbqQ.png" alt="Rama Wijaya Alt" class="char-image"></div><div class="char-label"><h4>Rama Wijaya</h4><p>Lead Creative</p></div></div>
   </div>
 </section>
 
@@ -664,8 +674,8 @@ textarea{resize:vertical;min-height:100px}
     <div class="csi-center reveal">
       <div class="big-char">  
         <div class="big-char-visual">
-          <img src="https://imgur.com/MIKh3se.png" alt="Rama Wijaya" class="big-char-image">
-          <img src="https://imgur.com/NToB28r.png" alt="Rama Wijaya Alt" class="big-char-image">
+          <img src="https://imgur.com/NToB28r.png" alt="Rama Wijaya" class="big-char-image">
+          <img src="https://imgur.com/JiNWbqQ.png" alt="Rama Wijaya Alt" class="big-char-image">
         </div>
         <div class="big-platform"></div>
         <div class="big-char-name">Rama Wijaya</div>
